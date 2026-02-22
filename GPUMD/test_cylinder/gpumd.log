@@ -1,0 +1,143 @@
+
+***************************************************************
+*                 Welcome to use GPUMD                        *
+*     (Graphics Processing Units Molecular Dynamics)          *
+*               Master version after 3.9.5                    *
+*              This is the gpumd executable                   *
+***************************************************************
+
+
+---------------------------------------------------------------
+Compiling options:
+---------------------------------------------------------------
+
+DEBUG is off: Use different PRNG seeds for different runs.
+
+---------------------------------------------------------------
+GPU information:
+---------------------------------------------------------------
+
+number of GPUs = 2
+Device id:                   0
+    Device name:             NVIDIA GeForce RTX 3060
+    Compute capability:      8.6
+    Amount of global memory: 7.66675 GB
+    Number of SMs:           28
+Device id:                   1
+    Device name:             NVIDIA GeForce RTX 3060
+    Compute capability:      8.6
+    Amount of global memory: 11.6409 GB
+    Number of SMs:           28
+GPU-0 cannot access GPU-1.
+GPU-1 cannot access GPU-0.
+
+---------------------------------------------------------------
+Started running GPUMD.
+---------------------------------------------------------------
+
+
+---------------------------------------------------------------
+Started initializing positions and related parameters.
+---------------------------------------------------------------
+
+Number of atoms is 383496.
+Use free boundary conditions along x.
+Use free boundary conditions along y.
+Use periodic boundary conditions along z.
+Box matrix h = [a, b, c] is
+    1.0344300000e+02    0.0000000000e+00    0.0000000000e+00
+    0.0000000000e+00    1.0344300000e+02    0.0000000000e+00
+    0.0000000000e+00    0.0000000000e+00    2.0331900000e+02
+Inverse box matrix g = inv(h) is
+    9.6671596918e-03    0.0000000000e+00    0.0000000000e+00
+    0.0000000000e+00    9.6671596918e-03    0.0000000000e+00
+    0.0000000000e+00    0.0000000000e+00    4.9183794923e-03
+Using cylindrical geometry:
+  Cylinder radius: 50.00 A
+  Cylinder length: 203.32 A
+  Cylinder center: (51.72, 51.72)
+  Frozen layer thickness: 3.57 A
+  Thermostat layer thickness: 5.00 A
+  Group 0 (frozen):          r > 46.43 A
+  Group 1 (outer thermostat): 43.93 < r < 46.43 A (heat_nhc source)
+  Group 2 (inner thermostat): 41.43 < r < 43.93 A (heat_nhc sink)
+  Group 3 (bulk NVE):         r < 41.43 A
+  Forcing pbc_x = pbc_y = 0 (non-periodic) for cylindrical geometry
+Specify initial velocities here.
+Have no grouping method.
+
+Processing cylindrical geometry:
+  Kept 281637 atoms inside cylinder (removed 101859 atoms)
+  Group 0 (frozen):           38988 atoms
+  Group 1 (outer thermostat): 25536 atoms
+  Group 2 (inner thermostat): 23940 atoms
+  Group 3 (bulk NVE):         193173 atoms
+
+There are 4 groups of atoms in grouping method 0.
+    38988 atoms in group 0.
+    25536 atoms in group 1.
+    23940 atoms in group 2.
+    193173 atoms in group 3.
+There is only one atom type.
+    281637 atoms of type 0.
+Initialized velocities with data in model.xyz.
+
+---------------------------------------------------------------
+Finished initializing positions and related parameters.
+---------------------------------------------------------------
+
+
+---------------------------------------------------------------
+Started executing the commands in run.in.
+CUDA Error:
+    File:       force/nep_multigpu.cu
+    Line:       1927
+    Error code: 700
+    Error text: an illegal memory access was encountered
+---------------------------------------------------------------
+
+Try to use 2 GPUs for the NEP part.
+Use the NEP4 potential with 1 atom type.
+    type 0 (C with Z = 6).
+    has the universal ZBL with inner cutoff 0.8 A and outer cutoff 1.6 A.
+    radial cutoff = 5 A.
+    angular cutoff = 4 A.
+    MN_radial = 135.
+    MN_angular = 71.
+    enlarged MN_radial = 169.
+    enlarged MN_angular = 89.
+    n_max_radial = 10.
+    n_max_angular = 8.
+    basis_size_radial = 10.
+    basis_size_angular = 8.
+    l_max_3body = 4.
+    l_max_4body = 2.
+    l_max_5body = 1.
+    ANN = 65-150-1.
+    number of neural network parameters = 10051.
+    number of descriptor parameters = 202.
+    total number of parameters = 10253
+Group 0 in grouping method 0 will be fixed.
+Integrate with heating and cooling for this run.
+    choose the Nose-Hoover chain method.
+    average temperature is 300 K.
+    tau_T is 100 time_step.
+    delta_T is 0.01 K.
+    T_hot is 300.01 K.
+    T_cold is 299.99 K.
+    heat source is group 1 in grouping method 0.
+    heat sink is group 2 in grouping method 0.
+Time step for this run is 1 fs.
+Dump thermo every 100 steps.
+Dump extended XYZ.
+    every 100 steps.
+    with velocity data.
+    without force data.
+    without potential data.
+    dump_exyz into separated dump.*.xyz.
+Compute space and/or time average of:
+    temperature
+    using grouping method 0.
+    with sampling interval 10.
+    and output interval 100.
+Run 1000 steps.

@@ -1,0 +1,21 @@
+potential nep.txt
+
+# Freeze outer layer (group 0 = frozen boundary)
+fix 0
+
+# Thermostat the boundary layer using heat_nhc:
+#   Group 1 = outer thermostat (source, ~300.005 K)
+#   Group 2 = inner thermostat (sink,   ~299.995 K)
+#   Group 3 = NVE bulk (not mentioned -> evolves as pure NVE)
+# T=300 K, tau=100 fs, delta_T=0.01 K
+ensemble heat_nhc 300 100 0.01 1 2
+
+time_step 1
+
+# Output every 100 steps
+dump_thermo 100
+dump_exyz 100 1 0 0 1
+compute 0 10 100 temperature
+
+# Short test run: 1000 steps = 1 ps
+run 1000

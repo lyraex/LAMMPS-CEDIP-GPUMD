@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(grep:*)",
+      "WebSearch",
+      "Bash(make clean:*)",
+      "Bash(make:*)",
+      "Bash(python3:*)",
+      "Bash(/home/maxshen/Downloads/GPUMD_LAMMPS/GPUMD/src/gpumd)"
+    ]
+  }
+}
